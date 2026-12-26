@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The Daily Foundation</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="A daily devotional for men: Scripture, reflection, questions, a challenge and prayer.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0e15">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Foundation">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap">
+<style id="css">
+:root{color-scheme:dark;--bg:#0e131b;--ink:#f3f0e6;--soft:#aeb6c4;--line:#2c3748;--field:#18202d;--blue:#0a0e15;--red:#e2bf5e;--link:#ecd27f;--gold:#e2bf5e;--k:1;--art:url(art.jpg)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+button:active,.btn:active,.pod:active{transform:scale(.97)}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,.name{font-family:"Barlow Condensed","Arial Narrow",sans-serif}.read{font-family:Barlow,system-ui,sans-serif}
+h2{font-size:28px;line-height:1.1}h3{font-size:17px;color:var(--gold);font-weight:700}
+.read{font-size:calc(18px*var(--k));line-height:1.6;overflow-wrap:anywhere}
+button,input,textarea{font:inherit;color:inherit}
+button,.btn{min-height:44px;min-width:44px;border:0;background:none;cursor:pointer;border-radius:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:0 16px;font-weight:700}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,textarea{width:100%;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+[hidden]{display:none!important}
+#book{min-height:100%;display:flex;flex-direction:column}
+#left{scroll-margin-top:56px;background:var(--blue);color:#fff;padding:12px 20px 28px;display:flex;flex-direction:column;gap:14px}
+#left h3{color:var(--gold)}
+.name{color:var(--gold);font-weight:700;font-size:22px;line-height:1.1;flex:1}
+.top{display:flex;align-items:center;gap:4px}.top p{flex:1;text-align:center;font-weight:500}
+.top button:disabled{opacity:.3}
+#wall{display:block;width:calc(100% + 40px);margin:0 -20px -6px;flex:none}
+#wall text{font:700 13px "Barlow Condensed",sans-serif;text-anchor:middle}
+#wall .b{cursor:pointer}
+#wall .drop{animation:lay .8s .4s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes lay{0%{transform:translate(var(--dx),var(--dy));opacity:0}100%{transform:none;opacity:1}}
+#lit{text-align:center;font-size:15px;color:#c9cedb}
+h1{font-size:40px;line-height:1.02;text-wrap:balance}
+.block{display:grid;gap:7px}
+.ques{font-size:calc(22px*var(--k));line-height:1.3;font-style:italic}
+.verse{font-size:calc(24px*var(--k));line-height:1.34}
+.white{background:none;border:1px solid var(--gold);color:var(--link);justify-self:start}
+.outline{border:1px solid #ffffff70;color:#fff}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+#right{flex:1;padding:26px 20px 30px}
+#right section{display:grid;gap:24px;max-width:620px;margin:auto;align-content:start}
+#body{display:grid;gap:26px}
+.truth{background:var(--blue);border:1px solid #d5ae49;color:#fff;border-radius:14px;padding:20px}.truth h3{color:var(--gold)}
+.truth .read{font-size:calc(25px*var(--k));line-height:1.25;font-weight:700}
+.pray .read{font-style:italic}
+ol,ul{margin:0;padding:0;list-style:none}
+ol.read{padding-left:1.4em;list-style:decimal;display:grid;gap:9px}ol.read::marker{font-weight:700}
+.pod{display:flex;align-items:center;gap:16px;background:#0b1018;border:1px solid #d9b150;border-radius:14px;padding:10px;color:#fff;text-decoration:none}
+.pod i{flex:none;width:132px;aspect-ratio:1;border-radius:8px;background:var(--art) center/cover}
+.pod span{display:grid;gap:10px;justify-items:start;font-size:16px;line-height:1.3}
+.pod b{display:inline-flex;align-items:center;gap:8px;background:#e2bb58;color:#14181c;border-radius:99px;padding:9px 16px;font-size:16px}
+.pod:hover b{background:#f3d27a}
+.refs{display:flex;flex-wrap:wrap;gap:8px}.refs .btn{background:var(--field);color:var(--link)}
+.red{background:linear-gradient(#eed585,#d5ae49);color:#14181f;font-weight:700;min-height:52px;font-size:18px;padding:0 20px}
+.red:disabled{opacity:.45}
+.red.on,.quiet{background:var(--field);color:var(--ink);border:1px solid var(--line);font-weight:700;padding:0 16px}
+#note{min-height:120px;resize:vertical}
+.small{font-size:15px;color:var(--soft)}
+#pv{background:var(--gold);color:#1d2226;padding:10px 14px;border-radius:10px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#pv button{text-decoration:underline;font-weight:700}
+li.it{border-top:1px solid var(--line)}
+.row{width:100%;text-align:start;padding:11px 0;display:block;border-radius:0}
+.row b{display:block;font:700 21px/1.15 "Barlow Condensed","Arial Narrow",sans-serif}
+.jn{white-space:pre-wrap;overflow-wrap:anywhere;display:block;margin-top:5px}
+.own{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:4px;padding:6px 0}.own button{color:var(--link);font-weight:700;padding:0 9px}
+#raw{min-height:240px;resize:vertical;font-size:16px}
+#bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;min-height:calc(56px + env(safe-area-inset-top,0px));padding:calc(4px + env(safe-area-inset-top,0px)) 10px 4px 16px;background:#0a0e15;border-bottom:1px solid #1d2635}
+.em{flex:none;width:44px;height:44px;border-radius:10px;background:var(--art) 50% 98%/190%}
+#bar svg,nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linejoin:round;stroke-linecap:round}
+#full{color:var(--soft);display:grid;place-items:center}
+#inst{display:flex;align-items:center;gap:8px;background:#18202d;padding:10px 12px 10px 16px;font-size:16px;line-height:1.3}#inst span{flex:1}#inst .red{min-height:44px;font-size:16px}#instx{color:var(--soft)}
+#lead2{color:var(--soft);text-decoration:underline;justify-self:start;font-size:15px}
+#splash{position:fixed;inset:0;z-index:50;background:#0d1217;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .45s}
+#splash i{width:min(76vw,46vh,360px);aspect-ratio:1;background:var(--art) center/cover;border-radius:28px;mask:linear-gradient(90deg,#0000,#000 10%,#000 90%,#0000),linear-gradient(#0000,#000 8%,#000 94%,#0000);mask-composite:intersect;animation:rise .7s ease-out}
+#splash button{min-width:180px;border-radius:99px}#splash.go{opacity:0;pointer-events:none}
+@keyframes rise{from{opacity:0;transform:scale(.94)}}
+nav,#bar,.top,#wall,#splash{user-select:none;-webkit-user-select:none}
+nav{position:sticky;bottom:0;display:flex;background:var(--bg);border-top:1px solid var(--line);padding:4px 8px calc(4px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;display:grid;justify-items:center;gap:1px;font-size:14px;line-height:1.2;padding:5px 0 3px;font-weight:500;color:var(--soft)}
+nav [aria-current=page]{color:var(--link);font-weight:700;box-shadow:inset 0 3px var(--red);border-radius:0}
+@media(max-width:639px){#book:not(.day) #left{display:none}}
+@media(min-width:640px){#book{display:grid;height:100%;grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr) minmax(0,1fr)}#bar{grid-area:1/1/2/3}#inst{grid-area:2/1/3/3}#right{grid-area:3/2}nav{grid-area:4/2}
+#left{grid-area:3/1/5/2;overflow:auto;padding:14px 30px 28px}
+#right{overflow:auto;padding:30px 28px 30px 34px}#wall{width:calc(100% + 60px);margin:0 -30px -6px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main id="book" class="day">
+<header id="bar"><i class="em"></i><p class="name">The Daily Foundation</p><button id="full" hidden aria-label="Share the app"><svg viewBox="0 0 24 24"><path d="M12 15V3.500M7.500 7.500L12 3l4.500 4.500M5 12v8.500h14V12"/></svg></button></header>
+<div id="inst" hidden><span id="insttxt"></span><button id="instgo" class="red">Install</button><button id="instx" aria-label="Not now">Not now</button></div>
+<div id="left">
+  <div class="top"><button id="prev" aria-label="Previous reading">&#8592;</button><p id="date"></p><button id="next" aria-label="Next reading">&#8594;</button></div>
+ <svg id="wall" viewBox="0 -16 360 368" role="img" aria-label="Foundation with one block for each day of the month, lit when that day is finished"></svg>
+ <p id="lit"></p>
+ <div class="block"><h3 id="edition"></h3><h1 id="title"></h1></div>
+ <div id="lead" class="block" style="gap:18px"></div>
+</div>
+<div id="right">
+ <section id="s-day">
+  <div id="pv" hidden><span>Preview, not posted yet</span><button id="pvx">Back to editing</button></div>
+  <div id="body"></div>
+  <div id="mine" class="block" style="gap:14px"><label for="note"><h3>My notes</h3></label><textarea id="note" placeholder="Only you can see these"></textarea>
+  <button class="red" id="done"></button><div class="acts"><button class="quiet" id="size">Text size</button></div><p class="small" id="sync" role="status">Your notes save on this device.</p></div>
+ </section>
+ <section id="s-past" hidden><h2>Past days</h2><input id="q" type="search" placeholder="Search every day" aria-label="Search every day"><ul id="list"></ul></section>
+ <section id="s-notes" hidden><h2>My notes</h2><ul id="slist"></ul>
+  <p class="small">Your notes and finished days are kept only on this phone. Clearing your browser's site data removes them.</p>
+  <p class="small">Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved. <a href="https://www.esv.org" target="_blank" rel="noopener" style="color:var(--link)">www.esv.org</a></p>
+  <button id="lead2">Leader sign-in</button>
+  <form id="lf" class="block" hidden style="gap:12px"><div class="block"><label for="repo"><h3>GitHub name and project</h3></label><input id="repo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourname/daily-foundation"></div>
+  <div class="block"><label for="key"><h3>Posting key</h3></label><input id="key" type="password" autocomplete="off"></div><button class="red">Sign in</button><p class="small" id="lm" role="status">The key stays on this phone.</p></form></section>
+ <section id="s-write" hidden>
+  <div class="block"><h2>Post a day</h2><p class="small">Paste the message the way you normally send it. Headings in capitals become the sections.</p></div>
+  <textarea id="raw" aria-label="Message to post" placeholder="THE DAILY FOUNDATION&#10;&#10;SATURDAY, DECEMBER 26&#10;&#10;YOUR TITLE&#10;&#10;QUESTION&#10;..."></textarea>
+  <div class="block"><label for="when"><h3>Day it appears</h3></label><input id="when" type="date"></div>
+  <p class="small" id="found" role="status"></p>
+  <div class="acts"><button class="quiet" id="preview">Preview</button><button class="red" id="post">Post</button></div>
+  <div class="block"><h3>Your messages</h3><ul id="mineposts"></ul></div>
+  <div class="block"><h3>Upcoming messages</h3><p class="small">These stay on this phone and go out when you open the app on their day. Save a backup in case you change phones.</p><div class="acts"><label class="btn quiet" for="inq">Load a file</label><button class="quiet" id="outq">Save a backup</button></div><input id="inq" type="file" accept=".json,application/json" style="position:absolute;width:1px;height:1px;opacity:0"><p class="small" id="qm" role="status"></p></div>
+ </section>
+</div>
+<nav id="nav"><button data-t="day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C9.500 4.500 6 4 3 4.500v14c3-.5 6.500 0 9 2 2.500-2 6-2.500 9-2v-14c-3-.5-6.500 0-9 2zM12 6.500v14"/></svg>Today</button><button data-t="past"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.500h16M8.500 3.500v5M15.500 3.500v5"/></svg>Past days</button><button data-t="notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5zM8.500 11h7M8.500 15h7"/></svg>My notes</button><button data-t="write" id="wtab" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4l3.500 3.500L8.500 19zM14 6.500l3.500 3.500"/></svg>Write</button></nav>
+</main><div id="splash"><i role="img" aria-label="The Daily Foundation"></i></div><script type="module">
+{
+const $=i=>document.getElementById(i);
+// posts.json holds every message: [{date:'yyyy-mm-dd', raw:'the message exactly as pasted'}]
+const load=async()=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);try{const r=await fetch('posts.json',{cache:'no-cache',signal:c.signal});if(!r.ok)throw 0;const p=await r.json();try{localStorage.setItem('tdf.posts',JSON.stringify(p))}catch{}return p}catch{try{return JSON.parse(localStorage.getItem('tdf.posts'))}catch{return null}}finally{clearTimeout(t)}};
+let posts=await load(),offline=!posts;posts=posts||[];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const from=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
+const fmt=(k,o)=>from(k).toLocaleDateString('en-US',o),long={weekday:'long',month:'long',day:'numeric'};
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('tdf.'+k))??d}catch{return d}},keep=(k,v)=>{try{localStorage.setItem('tdf.'+k,JSON.stringify(v))}catch{}};
+
+// Turn a pasted message into sections
+const MON='january february march april may june july august september october november december'.split(' '),DAYS='sunday monday tuesday wednesday thursday friday saturday'.split(' ');
+const findDate=l=>{
+ const m=l.toLowerCase().match(/(january|february|march|april|may|june|july|august|september|october|november|december)\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?\s*$/);if(!m)return null;
+ const mo=MON.indexOf(m[1]),d=+m[2],now=new Date();if(m[3])return key(new Date(+m[3],mo,d));
+ const wd=DAYS.findIndex(x=>l.toLowerCase().includes(x)),near=[-1,0,1].map(i=>new Date(now.getFullYear()+i,mo,d)).sort((a,b)=>Math.abs(a-now)-Math.abs(b-now));
+ return key(near.find(x=>x.getDay()===wd)||near[0]);
+};
+const caps=l=>/[A-Z]{2}/.test(l)&&!/[a-z]/.test(l)&&!/^https?:/.test(l)&&!/^(\d+[.)]|[-•])\s/.test(l);
+const KNOWN=/^(QUESTION|SCRIPTURE|SCRIPTURE FOCUS|REFLECTION|QUIET TRUTH|LET.?S TALK ABOUT IT|DIG DEEPER|TODAY.?S CHALLENGE|CHALLENGE|PRAYER)$/;
+const parse=raw=>{
+ const o={date:null,edition:'',title:'',intro:[],sec:[],end:[]},heads=[];let cur=null;
+ for(let l of String(raw).split(/\r?\n/)){
+  l=l.trim().replace(/^[*_]+(.*?)[*_]+$/,'$1').trim();if(!l)continue;
+  if(caps(l)){
+   const h=l.replace(/[^\x20-\x7e’]/g,'').replace(/:$/,'').trim();
+   if(!cur&&!o.intro.length&&!KNOWN.test(h)){if(/DAILY FOUNDATION/.test(h))continue;const d=findDate(l);if(d)o.date=d;else heads.push(l);continue}
+   if(h){cur={h,p:[]};o.sec.push(cur);continue}
+  }
+  if(!cur){const d=!o.date&&l.length<45&&findDate(l);if(d)o.date=d;else if(!heads.length&&!o.intro.length&&l.length<70&&!/daily foundation/i.test(l)&&!/[.!?]$/.test(l))heads.push(l);else if(!/^the daily foundation$/i.test(l))o.intro.push(l)}
+  else if(/^PRAYER/.test(cur.h)&&/amen[.!]?["”]?$/i.test(cur.p.at(-1)||''))o.end.push(l);
+  else cur.p.push(l);
+ }
+ o.title=heads.pop()||'';o.edition=heads.join(' ');return o;
+};
+const nice=h=>h[0]+h.slice(1).toLowerCase().replace(/\b(god|jesus|bible|christ)\b/g,c=>c[0].toUpperCase()+c.slice(1));
+const REF=/^((?:[1-3] )?[A-Z][A-Za-z]+(?: of [A-Z][a-z]+)? \d+(?::\d+(?:[-–]\d+(?::\d+)?)?(?:, ?\d+(?:[-–]\d+)?)*)?)(?: \((?:ESV)\))?$/;
+const esv=r=>'https://www.esv.org/'+r.replace(/–/g,'-').replace(/ /g,'+')+'/';
+const para=a=>{
+ let h='',i=0;
+ while(i<a.length){const l=a[i];
+  if(/^https:\/\/\S+$/.test(l)){h+=/soundcloud|spotify|podcast|apple/.test(l)?`<a class="pod" target="_blank" rel="noopener" href="${esc(l)}"><i role="img" aria-label="The Daily Foundation, Dig Deeper podcast art"></i><span>Go deeper into this message<b><svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true"><path d="M1 0l12 7-12 7z"/></svg>Listen now</b></span></a>`:`<a class="btn red" target="_blank" rel="noopener" href="${esc(l)}">Open link</a>`;i++}
+  else if(/^\d+[.)]\s/.test(l)){const s=[];while(i<a.length&&/^\d+[.)]\s/.test(a[i]))s.push(a[i++].replace(/^\d+[.)]\s+/,''));h+='<ol class="read">'+s.map(x=>`<li>${esc(x)}</li>`).join('')+'</ol>'}
+  else if(/^[-•*]\s/.test(l)){const s=[];while(i<a.length&&/^[-•*]\s/.test(a[i]))s.push(a[i++].replace(/^[-•*]\s+/,''));h+='<div class="refs">'+s.map(x=>{const m=x.match(REF);return m?`<a class="btn" target="_blank" rel="noopener" href="${esc(esv(m[1]))}">${esc(x)}</a>`:`<p class="read">${esc(x)}</p>`}).join('')+'</div>'}
+  else{h+=`<p class="read">${esc(l)}</p>`;i++}}
+ return h;
+};
+const block=s=>`<div class="block ${/^QUIET TRUTH/.test(s.h)?'truth':/^PRAYER/.test(s.h)?'pray':''}"><h3>${esc(nice(s.h))}</h3>${para(s.p)}</div>`;
+
+let today=key(new Date()),tab='day',owner=false,pv=null,k=get('size',0),items=get('items',{}),draft=get('draft',{raw:'',when:''});
+const live=()=>posts.filter(p=>p.date<=today).sort((a,b)=>a.date<b.date?-1:1);
+let sel=live().at(-1)?.date||'';
+if(posts.some(p=>p.raw===draft.raw&&p.date===draft.when)){draft={raw:'',when:''};keep('draft',draft)}
+const day=x=>items['d-'+x]||{};
+
+// Private progress and notes
+const put=(id,ch)=>{items[id]={...items[id],...ch,u:Date.now()};keep('items',items)};
+
+// Foundation in 3D: x runs back-right, y runs back-left, z is up. One block per day; the first block, at the corner, is the cornerstone.
+const PX=(x,y,z)=>[150+x*.94-y*.86,316-x*.3-y*.36-z],PP=(...q)=>q.map(v=>PX(...v).map(n=>n.toFixed(1)).join(' ')).join('L');
+const poly=(q,a)=>`<path d="M${PP(...q)}Z" ${a}/>`;
+const box=(x0,x1,y0,y1,z0,z1,R,L,T)=>poly([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],T)+poly([[x0,y0,z0],[x0,y1,z0],[x0,y1,z1],[x0,y0,z1]],L)+poly([[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]],R);
+const fil=c=>`fill="${c}"`,WIRE='fill="none" stroke="#8b98a2" stroke-opacity=".38" stroke-width=".9"',wbox=(...a)=>box(...a,WIRE,WIRE,WIRE);
+const onR=(x,z,s)=>{const[a,b]=PX(x,-4,z);return`<g transform="matrix(.94 -.3 0 1 ${a.toFixed(1)} ${b.toFixed(1)})">${s}</g>`},onL=(y,z,s)=>{const[a,b]=PX(-4,y,z);return`<g transform="matrix(.86 .36 0 1 ${a.toFixed(1)} ${b.toFixed(1)})">${s}</g>`};
+const DEFS=(()=>{const g=(i,a,b,v=1)=>`<linearGradient id="${i}" x2="${v?0:1}" y2="${v}"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+ return'<defs>'+g('eR','#f8e8ae','#d5ae49')+g('eL','#a47a29','#5f440e')+g('cR','#3a475c','#222c3c')+g('cL','#1e2736','#121924')+g('wR','#fbf6e6','#d9cfb2')+g('wL','#a99f84','#7c745e')+g('gR','#6f8db5','#1c2a42')+g('gL','#33435e','#121b2a')+g('hR','#fff6d8','#e8bd55')+g('hL','#f3d684','#a97a26')+g('rf','#968d72','#e6dec5')+g('sR','#f0ebdf','#cfc8b8')+g('sL','#96938b','#6d6b66')+g('shg','#405271','#233048')+g('bR','#8b7a52','#5d5135')+g('bL','#5a4e33','#3c3423')+g('m1','#2a3a52','#1a2435')+g('m2','#1c2738','#121a27')
+ +'<linearGradient id="sky" x2="0" y2="1"><stop style="stop-color:var(--blue)"/><stop offset=".5" stop-color="#1c2a42"/><stop offset=".68" stop-color="#5a5038"/></linearGradient><linearGradient id="gnd" x2="0" y2="1"><stop stop-color="#18202d"/><stop offset="1" style="stop-color:var(--blue)"/></linearGradient>'
+ +'<radialGradient id="spill"><stop stop-color="#e8c766" stop-opacity=".75"/><stop offset="1" stop-color="#e8c766" stop-opacity="0"/></radialGradient></defs>'})();
+const drawWall=(x,drop)=>{
+ const m=x.slice(0,7),d=+x.slice(8),[Y,M]=m.split('-').map(Number),N=new Date(Y,M,0).getDate(),T=N+1,base=Math.floor(T/5),star=x.slice(5)==='12-25';
+ const LX=204,LY=134,CH=22,H=CH*5+4,done=[];let k=0,n=0,sock='',far='',near='';
+ for(let i=1;i<=N;i++){done[i]=!!day(m+'-'+String(i).padStart(2,'0')).done;if(done[i])n++}
+ for(let r=0;r<5;r++){
+  const c=base+(r<T%5?1:0),l=c>6?3:2,R=c-1-l,z=2+r*CH,h=CH-2.5,a=r%2?26:50,b=r%2?50:26,lw=(LY-b)/l,rw=(LX-a)/R;let Lh='',Rh='',C='';
+  const face=(id,on,w,white)=>`<text x="${(w/2).toFixed(1)}" y="${-h/2+4.8}" fill="${white?'#fff':on?'#14181f':id===d?'#fff':'#a9b4bb'}">${id}</text>`,ring=(id,w)=>id===d?`<rect x="1" y="${-h+1}" width="${(w-2).toFixed(1)}" height="${h-2}" fill="none" stroke="#fff" stroke-width="1.8"/>`:'';
+  const wrap=(id,s,dx,dy)=>`<g class="b${drop===id?' drop':''}" style="--dx:${dx}px;--dy:${dy}px" data-d="${id}">${s}</g>`;
+  // a hole is cut into the concrete: dark back wall, lit ledge and one lit side
+  const hole=(w,right)=>`<rect y="${-h}" width="${w.toFixed(1)}" height="${h}" fill="#080b11"/>`+(right?`<path d="M0 0H${w.toFixed(1)}l-6-4.500H0z" fill="#4b5a72"/><path d="M${w.toFixed(1)} 0V${-h}l-6 0V-4.500z" fill="#1a2331"/>`:`<path d="M0 0H${w.toFixed(1)}V-4.500H6z" fill="#2f3b50"/><path d="M0 0V${-h}H6V-4.500z" fill="#243044"/>`);
+  for(let i=0;i<l;i++){const id=++k,y1=LY-i*lw-1,y0=LY-(i+1)*lw+1,w=y1-y0;
+   Lh+=wrap(id,done[id]?box(-4,0,y0,y1,z,z+h,fil('#4a350c'),fil('url(#eL)'),fil('#e3c670'))+onL(y1,z,ring(id,w)+face(id,1,w,1)):onL(y1,z,`<g transform="translate(3.800 -2.200)">${hole(w,0)}${ring(id,w)}${face(id,0,w)}</g>`),-34,11)}
+  const corner=r?++k:0,on=!corner||done[corner],wa=a+3,wb=b+3;
+  if(on){const e=corner?['url(#eR)','url(#eL)','#fff5d6']:['url(#wR)','url(#wL)','#fff'];
+   C=box(-4,a-1,-4,b-1,z,z+h,fil(e[0]),fil(e[1]),'fill="none"')+poly([[-4,-4,z+h],[a-1,-4,z+h],[a-1,0,z+h],[0,0,z+h],[0,b-1,z+h],[-4,b-1,z+h]],fil(e[2]))+(corner?onR(-4,z,ring(corner,wa)+face(corner,1,wa))+onL(b-1,z,ring(corner,wb)):onR(-4,z,`<path d="M${wa/2} -17v14.500M${wa/2-5} -12h10" stroke="#16191c" stroke-width="2.600"/>`))}
+  else C=onR(0,z,`<g transform="translate(-3.800 -1.600)">${hole(a-1,1)}${ring(corner,a-1)}${face(corner,0,a-1)}</g>`)+onL(b-1,z,`<g transform="translate(3.800 -2.200)">${hole(b-1,0)}</g>`);
+  if(corner)C=wrap(corner,C,0,24);
+  for(let i=0;i<R;i++){const id=++k,x0=a+i*rw+1,x1=a+(i+1)*rw-1,w=x1-x0;
+   Rh=wrap(id,done[id]?box(x0,x1,-4,0,z,z+h,fil('url(#eR)'),fil('#8d6a24'),fil('#fff5d6'))+onR(x0,z,ring(id,w)+face(id,1,w)):onR(x0,z,`<g transform="translate(-3.800 -1.600)">${hole(w,1)}${ring(id,w)}${face(id,0,w)}</g>`),34,14)+Rh}
+  near+=Lh+Rh+C}
+ const tree=(X,Y,s,c)=>`<path d="M${X} ${Y-46*s}l${9*s} ${18*s}h-${4*s}l${8*s} ${15*s}h-${4.5*s}l${7*s} ${13*s}H${X-15.5*s}l${7*s}-${13*s}h-${4.5*s}l${8*s}-${15*s}h-${4*s}z" fill="${c}"/>`;
+ const p=n/N,full=p>=1,A=H+6,li='fill="none" stroke="#8b98a2" stroke-opacity=".42" stroke-width="1"';
+ // a classic house: gable end on the left, front door, porch and dormers on the right
+ const fr=(x0,x1,z0,z1,y,c)=>poly([[x0,y,A+z0],[x1,y,A+z0],[x1,y,A+z1],[x0,y,A+z1]],c),sd=(y0,y1,z0,z1,x,c)=>poly([[x,y0,A+z0],[x,y1,A+z0],[x,y1,A+z1],[x,y0,A+z1]],c),ln=(a,b,c)=>`<path d="M${PP(a,b)}" ${c}/>`;
+ const roofZ=y=>40+(y-14)*.83,glR=full?'url(#hR)':'url(#gR)',glL=full?'url(#hL)':'url(#gL)',trim='#f4f1ea',trimL='#aaa79f',mun=`stroke="${trim}" stroke-width="1.100"`;
+ const winR=(x0,x1,z0,z1,y,sh)=>(sh?fr(x0-6,x0-2,z0-1,z1+1,y,fil('#23324c'))+fr(x1+2,x1+6,z0-1,z1+1,y,fil('#23324c')):'')+fr(x0-1.8,x1+1.8,z0-2,z1+2,y,fil(trim))+fr(x0,x1,z0,z1,y,fil(glR))+ln([(x0+x1)/2,y,A+z0],[(x0+x1)/2,y,A+z1],mun)+ln([x0,y,A+(z0+z1)/2],[x1,y,A+(z0+z1)/2],mun);
+ const winL=(y0,y1,z0,z1,x)=>sd(y0-1.8,y1+1.8,z0-2,z1+2,x,fil(trimL))+sd(y0,y1,z0,z1,x,fil(glL))+ln([x,(y0+y1)/2,A+z0],[x,(y0+y1)/2,A+z1],`stroke="${trimL}" stroke-width="1.100"`)+ln([x,y0,A+(z0+z1)/2],[x,y1,A+(z0+z1)/2],`stroke="${trimL}" stroke-width="1.100"`);
+ const gable=[[14,14,A],[14,120,A],[14,120,A+40],[14,67,A+84],[14,14,A+40]],front=[[14,14,A],[190,14,A],[190,14,A+40],[14,14,A+40]],E0=roofZ(5),slope=[[6,5,A+E0],[198,5,A+E0],[198,67,A+86],[6,67,A+86]];
+ let house=p>=.1?box(-10,LX+8,-10,LY+6,H,A,fil('url(#wR)'),fil('url(#wL)'),fil('url(#rf)')):wbox(-10,LX+8,-10,LY+6,H,A);
+ if(full)house+=[[0,0,4,.3],[5,-10,6,.2],[2,-20,7,.12]].map(([a,b,r,o])=>{const[X,Yy]=PX(150,78,A+97);return`<circle cx="${(X+a).toFixed(1)}" cy="${(Yy-5+b).toFixed(1)}" r="${r}" fill="#dfe5e8" fill-opacity="${o}"/>`}).join('');
+ if(p>=.9)house+=box(141,159,71,86,A+66,A+93,fil('url(#bR)'),fil('url(#bL)'),fil('#6b4a3c'))+box(139,161,69,88,A+93,A+97,fil('#cfd6da'),fil('#8b969d'),fil('#e6eaec'));
+ if(p>=.3){
+  house+=poly(gable,fil('url(#sL)'))+poly(front,fil('url(#sR)'));
+  for(let z=5;z<84;z+=5){const cut=z<=40?0:(z-40)/.83;house+=ln([14,14+cut,A+z],[14,120-cut,A+z],'stroke="#000" stroke-opacity=".17" stroke-width=".8"')+(z<40?ln([14,14,A+z],[190,14,A+z],'stroke="#000" stroke-opacity=".11" stroke-width=".8"'):'')}
+  house+=fr(14,17,0,40,14,fil(trim))+fr(187,190,0,40,14,fil(trim))+sd(14,17,0,40,14,fil(trimL))
+   +winL(32,48,12,30,14)+winL(84,100,12,30,14)+winL(59,75,48,64,14)+winR(28,46,11,29,14,1)+winR(60,74,11,29,14,1)+winR(134,148,11,29,14,1)+winR(162,180,11,29,14,1);
+  house+=fr(98,117,0,33,14,fil(trim))+fr(100.5,114.5,0,30,14,fil(p>=.9?'#d5ae49':'#2b2320'))+(p>=.9?fr(103,112,17,27,14,fil(glR))+fr(112,113.4,12,14.500,14,fil('#ffd27a')):'');
+ }else house+=poly(gable,li)+poly(front,li)+fr(100,115,0,30,14,li);
+ if(p>=.5){
+  house+=fr(14,190,33,40,14,'fill="#000" fill-opacity=".3"')+poly([[14,14,A+40],[14,67,A+84],[14,67,A+75],[14,14,A+31]],'fill="#000" fill-opacity=".3"')+poly([[14,67,A+84],[14,120,A+40],[14,120,A+31],[14,67,A+75]],'fill="#000" fill-opacity=".3"');
+  house+=poly(slope,fil('url(#shg)'));
+  for(let y=11;y<66;y+=6)house+=ln([6,y,A+roofZ(y)],[198,y,A+roofZ(y)],'stroke="#0e1214" stroke-opacity=".42" stroke-width="1"');
+  house+=poly([[6,5,A+E0],[198,5,A+E0],[198,5,A+E0-4],[6,5,A+E0-4]],fil(trim))+poly([[6,5,A+E0],[6,67,A+86],[6,67,A+81],[6,5,A+E0-5]],fil('#c6c3bb'))+poly([[6,67,A+86],[6,129,A+E0],[6,129,A+E0-5],[6,67,A+81]],fil('#c6c3bb'))+ln([6,67,A+86],[198,67,A+86],'stroke="#7488ab" stroke-width="1.600"');
+ }else house+=poly(slope,li)+poly([[6,67,A+86],[6,129,A+E0]],li);
+ const dorm=(x0,x1)=>{const y=22,b=roofZ(y),t=b+15,xm=(x0+x1)/2,pk=t+11,by=z=>14+(z-40)/.83;
+  const side=[[x0,y,A+b],[x0,y,A+t],[x0,by(t),A+t]],face=[[x0,y,A+b],[x1,y,A+b],[x1,y,A+t],[xm,y,A+pk],[x0,y,A+t]],top=[[x0-3,y-3,A+t-2],[xm,y-3,A+pk+1],[xm,by(pk+1),A+pk+1],[x0-3,by(t-2),A+t-2]];
+  return p>=.7?poly(side,fil('#7d7b76'))+poly(face,fil('url(#sR)'))+winR(x0+6,x1-6,b+3,t-1,y)+poly(top,fil('#26344c'))+`<path d="M${PP([x0-3,y-3,A+t-2],[xm,y-3,A+pk+1],[x1+3,y-3,A+t-2])}" fill="none" stroke="${trim}" stroke-width="2.600" stroke-linejoin="round"/>`:poly(face,li)};
+ house+=dorm(38,64)+dorm(140,166);
+ // front porch: a small gable on two posts over the door
+ {const y=-1,x0=79,x1=134,xm=106.5,t=35,pk=53,by=z=>14+(z-40)/.83,sl=[[x0-3,y-3,A+t-2],[xm,y-3,A+pk+1],[xm,by(pk+1),A+pk+1],[x0-3,by(t),A+t-2]],fc=[[x0,y,A+t],[x1,y,A+t],[xm,y,A+pk]];
+  house+=p>=.7?fr(82,120,30,34,14,'fill="#000" fill-opacity=".25"')+box(x0+1,x0+5,y,y+4,A,A+t-3,fil(trim),fil(trimL),fil(trim))+box(x1-5,x1-1,y,y+4,A,A+t-3,fil(trim),fil(trimL),fil(trim))+fr(x0,x1,t-4,t,y,fil(trim))+poly(fc,fil('url(#sR)'))+poly(sl,fil('#2c3b56'))+[.33,.66].map(q=>ln([x0-3+(xm-x0+3)*q,y-3,A+t-2+(pk+3-t)*q],[x0-3+(xm-x0+3)*q,by(t+(pk+1-t)*q),A+t-2+(pk+3-t)*q],'stroke="#0e1214" stroke-opacity=".4" stroke-width="1"')).join('')+`<path d="M${PP([x0-3,y-3,A+t-2],[xm,y-3,A+pk+1],[x1+3,y-3,A+t-2])}" fill="none" stroke="${trim}" stroke-width="3" stroke-linejoin="round"/>`:poly(fc,li)+ln([x0,y,A],[x0,y,A+t],li)+ln([x1,y,A],[x1,y,A+t],li)}
+ if(full)house+=`<ellipse cx="${PX(107,-6,A)[0].toFixed(1)}" cy="${PX(107,-6,A)[1].toFixed(1)}" rx="34" ry="8" transform="rotate(-17.700 ${PX(107,-6,A).map(v=>v.toFixed(1)).join(' ')})" fill="url(#spill)" fill-opacity=".8"/>`;
+ $('wall').innerHTML=DEFS+`<rect y="-16" width="360" height="228" fill="url(#sky)"/>`
+ +[[24,30],[62,58],[108,22],[330,36],[348,84],[236,14],[14,92],[290,12]].map(([a,b],i)=>`<circle cx="${a}" cy="${b}" r="${i%3?.8:1.300}" fill="#fff" fill-opacity=".75"/>`).join('')
+ +(star?'<circle cx="52" cy="46" r="26" fill="#fff" fill-opacity=".07"/><circle cx="52" cy="46" r="13" fill="#fff" fill-opacity=".12"/><path d="M52 18l2.600 25.400 14.400 2.600-14.400 2.600L52 86l-2.600-37.400L35 46l14.400-2.600z" fill="#fff"/>':'')
+ +`<path d="M0 176L34 138 58 156 96 112 128 150 158 132 196 164 246 118 282 152 316 126 360 168V214H0Z" fill="url(#m1)"/><path d="M96 112l12 14-9-2-8 8-7-6zM246 118l13 12-10-1-8 7-8-5zM316 126l11 9-9 0-8 6-6-4z" fill="#b9c6cf" fill-opacity=".55"/><path d="M0 196L46 170 92 192 150 172 214 196 272 170 324 190 360 178V216H0Z" fill="url(#m2)"/>`
+ +`<rect y="208" width="360" height="152" fill="url(#gnd)"/>`+tree(22,232,.9,'#0b111b')+tree(44,224,.7,'#101826')+tree(338,226,1,'#0b111b')+tree(316,220,.7,'#101826')
+ +`<path d="M${PP([0,-4,0],[-46,40,0],[-50,LY+30,0],[0,LY+4,0])}Z" fill="#000" fill-opacity=".4"/>`
+ +(p?`<ellipse cx="196" cy="316" rx="180" ry="38" fill="url(#spill)" fill-opacity="${(.25+p*.6).toFixed(2)}"/>`:'')
+ +poly([[-9,-9,0],[LX+8,-9,0],[LX+8,-4,0],[-4,-4,0],[-4,LY+6,0],[-9,LY+6,0]],'fill="#000" fill-opacity=".45"')
+ +box(0,LX,0,LY,0,H,fil('url(#cR)'),fil('url(#cL)'),fil('#4b5a72'))+near+house;
+ $('lit').textContent=n?(full?`Foundation finished. All ${N} days in ${fmt(x,{month:'long'})}`:`${n} of ${N} blocks set in ${fmt(x,{month:'long'})}`):'Finish a day to set its block';
+};
+const drawDay=drop=>{
+ const p=pv||posts.find(p=>p.date===sel);$('pv').hidden=!pv;$('mine').hidden=!!pv||!p;
+ const l=live(),i=l.findIndex(p=>p.date===sel);$('prev').disabled=!!pv||i<1;$('next').disabled=!!pv||i<0||i>=l.length-1;
+ if(!p){$('date').textContent='';$('edition').textContent='';$('title').textContent=offline?'Connect to the internet once to load your messages':'The first day is on its way';$('lead').innerHTML=$('body').innerHTML='';drawWall(today);return}
+ const o=parse(p.raw),x=p.date,si=o.sec.findIndex(s=>s.h==='SCRIPTURE'),lead=o.sec.slice(0,si+1),rest=o.sec.slice(si+1);
+ $('date').textContent=(x===today?'Today, '+fmt(x,{month:'long',day:'numeric'}):fmt(x,long));
+ $('edition').textContent=o.edition.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase());$('edition').hidden=!o.edition;$('title').textContent=o.title||'Untitled';
+ $('lead').innerHTML=o.intro.map(t=>`<p class="read">${esc(t)}</p>`).join('')+lead.map(s=>{
+  if(s.h!=='SCRIPTURE')return`<div class="block"><h3>${esc(nice(s.h))}</h3>${s.p.map(t=>`<p class="read ${s.h==='QUESTION'?'ques':''}">${esc(t)}</p>`).join('')}</div>`;
+  const r=s.p.map(t=>t.match(REF)).find(Boolean);
+  return`<div class="block"><h3>Scripture</h3>${s.p.map(t=>REF.test(t)?`<p><b>${esc(t)}</b></p>`:`<p class="read verse">${esc(t)}</p>`).join('')}${r?`<a class="btn white" target="_blank" rel="noopener" href="${esc(esv(r[1]))}">Read on ESV.org</a>`:''}</div>`}).join('');
+ $('body').innerHTML=rest.filter(s=>s.p.length).map(block).join('')+(o.end.length?`<div class="block">${para(o.end)}</div>`:'');
+ const s=day(x);$('done').textContent=s.done?'Finished. Tap to undo':'Finish and set the block';$('done').classList.toggle('on',!!s.done);
+ if(document.activeElement!==$('note')||$('note').dataset.k!==x){$('note').value=s.note||'';$('note').dataset.k=x}
+ drawWall(x,drop);
+};
+const drawPast=()=>{const q=$('q').value.trim().toLowerCase();
+ $('list').innerHTML=live().reverse().filter(p=>!q||p.raw.toLowerCase().includes(q)).map(p=>`<li class="it"><button class="row" data-k="${esc(p.date)}"><b>${esc(parse(p.raw).title)}</b><span class="small">${esc(fmt(p.date,long))}${day(p.date).done?' · Finished':''}</span></button></li>`).join('')||'<li class="it row small">Nothing matches. Try another word.</li>'};
+const drawNotes=()=>{$('slist').innerHTML=live().reverse().filter(p=>day(p.date).note).map(p=>`<li class="it"><button class="row" data-k="${esc(p.date)}"><b>${esc(parse(p.raw).title)}</b><span class="small">${esc(fmt(p.date,long))}</span><span class="jn">${esc(day(p.date).note)}</span></button></li>`).join('')||'<li class="it row small">Notes you write under a reading gather here. Only you can see them.</li>'};
+const found=t=>{const o=parse($('raw').value);$('post').disabled=$('preview').disabled=!($('raw').value.trim()&&$('when').value);
+ $('found').textContent=t||(!$('raw').value.trim()?'':(o.title?`Title: ${o.title}. `:'No title found yet. ')+(o.sec.length?`Sections: ${o.sec.map(s=>nice(s.h.trim())).join(', ')}.`:'No sections found yet.')+($('when').value?(all().some(p=>p.date===$('when').value)?' This replaces the message for that day.':$('when').value>today?' It stays on this phone until that day.':''):' Pick a day.'))};
+const drawWrite=()=>{
+ if(document.activeElement!==$('raw'))$('raw').value=draft.raw;$('when').value=draft.when;found();
+ $('mineposts').innerHTML=all().sort((a,b)=>a.date<b.date?1:-1).map(p=>`<li class="it own" data-k="${esc(p.date)}"><p><b>${esc(parse(p.raw).title)}</b><br><span class="small">${esc(fmt(p.date,{month:'short',day:'numeric',year:'numeric'}))}${p.date>today?' · Scheduled, only on this phone':''}</span></p><button data-a="edit">Edit</button><button data-a="del">Remove</button></li>`).join('');
+};
+const draw=()=>{
+ $('book').className=tab;for(const t of['day','past','notes','write'])$('s-'+t).hidden=t!==tab;$('wtab').hidden=!owner;
+ document.querySelectorAll('#nav button').forEach(b=>b.dataset.t===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ document.documentElement.style.setProperty('--k',[1,1.15,1.32][k]||1);
+ drawDay();({past:drawPast,notes:drawNotes,write:drawWrite})[tab]?.();
+};
+const up=()=>{scrollTo(0,0);$('left').scrollTop=$('right').scrollTop=0},go=x=>{pv=null;sel=x;tab='day';draw();up()};
+const step=n=>{const l=live(),p=l[l.findIndex(p=>p.date===sel)+n];if(p)go(p.date)};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('nav').onclick=e=>{const t=e.target.closest('button')?.dataset.t;if(!t)return;pv=null;if(t==='day'&&tab==='day')sel=live().at(-1)?.date||'';tab=t;draw();up()};
+for(const i of['list','slist'])$(i).onclick=e=>{const b=e.target.closest('[data-k]');if(b)go(b.dataset.k)};
+$('q').oninput=drawPast;
+$('wall').onclick=e=>{const b=e.target.closest('.b');if(!b||pv)return;const k=sel.slice(0,8)+b.dataset.d.padStart(2,'0');if(live().some(p=>p.date===k))go(k)};
+$('done').onclick=()=>{put('d-'+sel,{done:!day(sel).done});drawDay(day(sel).done?+sel.slice(8):0);if(day(sel).done&&$('wall').getBoundingClientRect().bottom<120)$('left').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('note').oninput=()=>put('d-'+$('note').dataset.k,{note:$('note').value},900);
+$('size').onclick=()=>{k=(k+1)%3;keep('size',k);draw()};
+const save=()=>{draft={raw:$('raw').value,when:$('when').value};keep('draft',draft)};
+$('raw').oninput=()=>{const d=parse($('raw').value).date;if(d)$('when').value=d;save();found()};
+$('when').onchange=()=>{save();found()};
+$('preview').onclick=()=>{pv={date:draft.when,raw:draft.raw};tab='day';draw();up()};
+$('pvx').onclick=()=>{pv=null;tab='write';draw();up()};
+let sending=false,queue=get('queue',[]);
+// queue: messages for later days. They live only on this phone and go online the first time the leader opens the app on or after their day.
+const all=()=>[...posts.filter(p=>!queue.some(q=>q.date===p.date)),...queue],hold=q=>{queue=q;keep('queue',q)};
+const flush=async()=>{if(!owner||sending)return;const due=queue.filter(p=>p.date<=today);if(!due.length)return;const newest=live().at(-1)?.date===sel;
+ await send(a=>[...a.filter(p=>!due.some(q=>q.date===p.date)),...due],()=>{hold(queue.filter(p=>!due.includes(p)));if(newest)sel=live().at(-1)?.date||''})};
+const api=async(path,o={},cfg=get('leader',null))=>{const r=await fetch('https://api.github.com/repos/'+cfg.repo+path,{cache:'no-store',...o,headers:{Authorization:'Bearer '+cfg.key,'X-GitHub-Api-Version':'2022-11-28',Accept:'application/vnd.github+json',...o.headers}});if(!r.ok)throw r.status;return r};
+const b64=t=>{let s='';for(const b of new TextEncoder().encode(t))s+=String.fromCharCode(b);return btoa(s)};
+const send=async(change,ok)=>{
+ if(sending)return;sending=true;found('Posting...');$('post').disabled=true;
+ try{
+  // start from what is saved online, so a post from another phone is never lost
+  const f=(await(await api('/contents/')).json()).find(x=>x.name==='posts.json');if(!f)throw 404;
+  const now=await(await api('/contents/posts.json',{headers:{Accept:'application/vnd.github.raw+json'}})).json();
+  const ps=change(now).sort((a,b)=>a.date<b.date?-1:1);
+  await api('/contents/posts.json',{method:'PUT',body:JSON.stringify({message:'Update messages',content:b64(JSON.stringify(ps,null,1)),sha:f.sha})});
+  posts=ps;keep('posts',ps);ok?.();sending=false;draw();$('found').textContent='Saved. The guys will see it in a minute or two.';
+ }catch(e){sending=false;found(e===401||e===403?'Your posting key did not work or has expired. Your message is kept. Sign in again under My notes.':e===409?'Someone else posted at the same moment. Your message is kept, so try again.':'That did not post. Your message is kept here. Check your connection and try again.')}
+};
+$('post').onclick=()=>{const p={date:draft.when,raw:draft.raw.trim()};draft.raw=p.raw;keep('draft',draft);
+ if(p.date>today){hold([...queue.filter(x=>x.date!==p.date),p]);draft={raw:'',when:''};keep('draft',draft);$('raw').value='';drawWrite();$('found').textContent='Scheduled on this phone only. It goes out when you open the app that day.';return}
+ send(a=>[...a.filter(x=>x.date!==p.date),p],()=>{draft={raw:'',when:''};keep('draft',draft);$('raw').value='';hold(queue.filter(x=>x.date!==p.date));sel=p.date})};
+let sure='';
+$('mineposts').onclick=e=>{const a=e.target.dataset.a,x=e.target.closest('li')?.dataset.k;if(!a)return;
+ if(a==='edit'){if(draft.raw.trim()&&sure!=='e'+x&&!all().some(p=>p.raw===draft.raw)){sure='e'+x;e.target.textContent='Replace draft?';return}
+  sure='';draft={raw:all().find(p=>p.date===x).raw,when:x};keep('draft',draft);drawWrite();$('raw').scrollIntoView({block:'center'})}
+ else if(sure!==x){sure=x;e.target.textContent='Sure?';setTimeout(()=>{if(sure===x){sure='';drawWrite()}},3500)}
+ else if(queue.some(p=>p.date===x)){sure='';hold(queue.filter(p=>p.date!==x));drawWrite()}
+ else{sure='';send(a=>a.filter(p=>p.date!==x),()=>{if(sel===x)sel=live().at(-1)?.date||''})}};
+document.addEventListener('visibilitychange',()=>{const n=key(new Date());if(!document.hidden&&n!==today){const last=live().at(-1)?.date===sel;today=n;if(last)sel=live().at(-1)?.date||'';draw()}});
+// share, install, opening screen
+$('full').hidden=false;
+$('full').onclick=async()=>{const url=location.href.split('#')[0];try{if(navigator.share)await navigator.share({title:'The Daily Foundation',url});else{await navigator.clipboard.writeText(url);$('insttxt').textContent='Link copied';$('instgo').hidden=true;$('inst').hidden=false;setTimeout(()=>$('inst').hidden=true,2000)}}catch{}};
+const alone=matchMedia('(display-mode:standalone)').matches||navigator.standalone,ios=/iPhone|iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);let ask=null;
+const offer=t=>{if(alone||get('noinst',0)>Date.now()-12096e5)return;$('insttxt').textContent=t;$('instgo').hidden=!ask;$('inst').hidden=false};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;offer('Put The Daily Foundation on your home screen')});
+addEventListener('appinstalled',()=>$('inst').hidden=true);
+$('instgo').onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice.catch(()=>{});ask=null;$('inst').hidden=true};
+$('instx').onclick=()=>{keep('noinst',Date.now());$('inst').hidden=true};
+if(ios)offer('To install: tap the Share button, then Add to Home Screen');
+{const v=$('splash');v.onclick=()=>v.remove();setTimeout(()=>{v.classList.add('go');setTimeout(()=>v.remove(),500)},1100)}
+$('inq').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const a=JSON.parse(await f.text());if(!Array.isArray(a)||!a.every(p=>/^\d{4}-\d\d-\d\d$/.test(p.date)&&typeof p.raw==='string'))throw 0;hold([...queue.filter(q=>!a.some(p=>p.date===q.date)),...a.map(p=>({date:p.date,raw:p.raw}))]);drawWrite();$('qm').textContent=a.length+' messages loaded.';flush()}catch{$('qm').textContent='That file did not have messages in it.'}};
+$('outq').onclick=()=>{if(!queue.length){$('qm').textContent='Nothing is scheduled.';return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(queue,null,1)],{type:'application/json'}));a.download='scheduled-messages.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$('qm').textContent='Saved to your downloads.'};
+// leader
+owner=!!get('leader',null)?.key;
+const host=location.hostname.match(/^(.+)\.github\.io$/);
+$('repo').value=get('leader',null)?.repo||(host?host[1]+'/'+(location.pathname.split('/')[1]||location.hostname):'');
+const lead=()=>$('lead2').textContent=owner?'Leader sign-out':'Leader sign-in';lead();
+$('lead2').onclick=()=>{if(owner){try{localStorage.removeItem('tdf.leader')}catch{}owner=false;lead();draw()}else $('lf').hidden=!$('lf').hidden};
+$('lf').onsubmit=async e=>{e.preventDefault();const c={repo:$('repo').value.trim().replace(/^https:\/\/github\.com\//,'').replace(/\/$/,''),key:$('key').value.trim()};if(!c.repo||!c.key)return;$('lm').textContent='Checking...';
+ try{const j=await(await api('',{},c)).json();if(!j.permissions?.push)throw 403;keep('leader',c);$('key').value='';owner=true;$('lf').hidden=true;$('lm').textContent='The key stays on this phone.';lead();tab='write';draw();up();flush()}
+ catch(x){$('lm').textContent=x===401?'That key was not accepted. Copy it again from GitHub.':x===404?'No project by that name can be opened with this key. Check the spelling.':x===403?'This key can read but not post. Give it Contents: Read and write.':'Could not reach GitHub. Check your connection.'}};
+draw();flush();
+document.addEventListener('visibilitychange',async()=>{if(document.hidden||sending)return;await flush();const p=await load();if(!p||p.length<posts.length||JSON.stringify(p)===JSON.stringify(posts))return;const last=live().at(-1)?.date===sel;posts=p;offline=false;if(last)sel=live().at(-1)?.date||'';if(tab!=='write')draw()});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script></body></html>
